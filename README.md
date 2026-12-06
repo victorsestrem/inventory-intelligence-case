@@ -2,6 +2,12 @@
 
 Victor Sestrem · AI Product Engineer take-home for Nine-67 · December 2026
 
+> **What's in this repository**
+> - **This page:** the one-page note the brief asks for.
+> - [**ROADMAP.md**](ROADMAP.md): the full list of what I'd build next, and how.
+> - [**HOW-WE-BUILT-IT.md**](HOW-WE-BUILT-IT.md): how it was built, step by step.
+> - [**adr/**](adr/): the five key decisions. [**evals/**](evals/ask-live-final-gemini.md): the last live AI test.
+
 ## Approach
 
 The operations lead plans stock in spreadsheets, so stock-outs and slow stock show up too late. StockSense tells
