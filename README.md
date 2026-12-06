@@ -39,7 +39,7 @@ analytics views. The synthetic data rolls forward one day each morning.
 
 - **Tests:** pytest on the engine (unit, property, a locked "golden day"): 378 pass. vitest on pages, tools
   and guards: 1,296 pass. SQL on a fresh Postgres in CI (row-level security and the AI's role): 322 assertions pass.
-- **AI:** 37 graded questions, offline in CI; 29 of them also run live, and the last live run passed 27 of 29, every refusal and
+- **AI:** 37 graded questions, offline in CI; 31 can run live, and the last live run (29 cases) passed 27 of 29, every refusal and
   prompt injection held on Gemini, the primary model ([reports](evals/ask-live-final-gemini.md)).
 - **Screens:** a UI guard checks every screen at nine sizes, light and dark: 0 failures. Lighthouse mobile on the
   live site, signed in: Today 98, Product 99, LCP 1.9 s.
@@ -59,8 +59,8 @@ Known weakness: the demo account is a shared, read-only secret; its password wil
 
 1. **Connect the ERP** with a trusted daily load, after a backtest and with a written target.
 2. **Mark an action done** and accept or reject each suggestion, to measure whether the AI helps.
-3. **Purchase orders by supplier:** an AI agent drafts them in shadow mode and goes live only if it meets the target.
-4. **Real alerts** without noise, with recipients and minimum and maximum stock per category.
+3. **Real alerts** without noise, with recipients and minimum and maximum stock per category.
+4. **Purchase orders by supplier:** an AI agent drafts them in shadow mode and goes live only if it meets the target.
 5. **An excess plan,** with the cash each option frees.
 
 The full list, how each item uses AI, APIs and automation, and how I'd build it: [roadmap](ROADMAP.md).
