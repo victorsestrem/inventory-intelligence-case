@@ -38,12 +38,12 @@ analytics views. The synthetic data rolls forward one day each morning.
 ## How I tested it
 
 - **Tests:** pytest on the engine (unit, property, a locked "golden day"): 378 pass. vitest on pages, tools
-  and guards: 1,296 pass. SQL on a fresh Postgres in CI (row-level security and the AI's role): 322 assertions pass.
+  and guards: 1,317 pass. SQL on a fresh Postgres in CI (row-level security and the AI's role): 322 assertions pass.
 - **AI:** 37 graded questions, offline in CI; 31 can run live, and the last live run (29 cases) passed 27 of 29, every refusal and
   prompt injection held on Gemini, the primary model ([reports](evals/ask-live-final-gemini.md)).
 - **Screens:** a UI guard checks every screen at nine sizes, light and dark: 0 failures. Lighthouse mobile on the
   live site, signed in: Today 98, Product 99, LCP 1.9 s.
-- **QA:** 6 rounds, 108 findings by ID (QA-001 to QA-151), all 6 highs closed, 0 critical and 0 high open; each open medium has a
+- **QA:** 8 rounds, 115 findings by ID (QA-001 to QA-158), all 6 highs closed, 0 critical and 0 high open; each open medium has a
   written reason in the QA report, kept in the private repository.
 
 ## Security

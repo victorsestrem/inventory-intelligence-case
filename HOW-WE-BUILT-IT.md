@@ -12,7 +12,7 @@ without a link, such as `CLAUDE.md` or `CONTRIBUTING.md`, are in the private rep
 - 72 pull requests merged, from #1 on Dec 4 to
   #94 on Dec 6.
 - Written rules and CI checks kept the agents in scope; each review finding became a new rule or check.
-- Six QA rounds ended with 0 critical and 0 high findings open, a clean Claude Security scan at those levels, and
+- Eight QA rounds ended with 0 critical and 0 high findings open, a clean Claude Security scan at those levels, and
   a local pentest in which nothing got through.
 
 The client brief is kept word for word in the private repository. The scope built on top of it is a written
@@ -61,10 +61,10 @@ Rules only work if something checks them. The five strongest:
 
 | Guardrail | What it does | Last result |
 |---|---|---|
-| App and engine tests | `vitest` for the app, the AI tools and the graded questions; `pytest` for the engine and data scripts | 1,296 and 378 passed, 0 failed (CI run on `main`) |
+| App and engine tests | `vitest` for the app, the AI tools and the graded questions; `pytest` for the engine and data scripts | 1,317 and 378 passed, 0 failed (local run on Dec 9: CI is paused since Dec 7, so the checks run on the Mac before each merge) |
 | Database tests | apply every migration to a fresh Postgres 16, then sign in as a viewer, an admin without the second factor and a member of a second company, and check what each can read and write | 322 assertions in 7 suites passed, same CI run |
 | Graded AI questions | 37 cases: right tool, right products, figures within 1%, refusals, prompt injections, forged tool calls. Expected answers are read from the tools' own rows, never typed by hand | all pass offline in CI; live, see below |
-| UI guard | every screen at nine sizes, light and dark, on the production build: axe, one `h1`, no sideways scroll, touch targets | 627 passed, 0 failed, no known failures |
+| UI guard | every screen at nine sizes, light and dark, on the production build: axe, one `h1`, no sideways scroll, touch targets | 1,114 passed, 0 failed, no known failures |
 | Secret scan | `gitleaks` over the full git history on every pull request and every push to `main` | no leaks |
 
 The rest run on every pull request too: lint and type checks, migration order, environment variable names, a
@@ -106,9 +106,9 @@ commits: no leaks. A CI step also fails the build if a server secret ever shows 
 
 ## 6. Quality assurance
 
-Separate QA sessions tested the app in six rounds, each one retesting every open finding. Together they logged 108
-findings, numbered QA-001 to QA-151. At the end, 0 critical and 0 high are open, and every medium is fixed or has a
-written reason. The final round ran on the frozen code (report) and added two things:
+Separate QA sessions tested the app in eight rounds, each one retesting every open finding. Together they logged 115
+findings, numbered QA-001 to QA-158. Rounds 7 and 8 (Dec 9) retested the last fixes and the screens in light and dark. At the end, 0 critical and 0 high are open, and every medium is fixed or has a
+written reason. Round 6 ran on the frozen code and added two things:
 
 - **A Claude Security scan of the whole repository**: 44 of 44 researchers returned, 0 critical, 0 high, 6 medium
   and 4 low. Each was checked in the code and they became QA-145 to QA-151; the mediums were fixed in
